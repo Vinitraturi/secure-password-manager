@@ -1,0 +1,45 @@
+{
+    "name": "secure-password-manager",
+    "private": true,
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc && vite build",
+        "preview": "vite preview",
+        "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+        "electron:build": "vite build && electron-builder"
+    },
+    "dependencies": {
+        "react": "^18.3.1",
+        "react-dom": "^18.3.1",
+        "lucide-react": "^0.460.0",
+        "framer-motion": "^11.11.17"
+    },
+    "devDependencies": {
+        "@types/react": "^18.3.12",
+        "@types/react-dom": "^18.3.1",
+        "@vitejs/plugin-react": "^4.3.4",
+        "typescript": "~5.6.2",
+        "vite": "^6.0.1",
+        "electron": "^33.2.0",
+        "electron-builder": "^25.1.8",
+        "concurrently": "^9.1.0",
+        "wait-on": "^8.0.1",
+        "tailwindcss": "^3.4.15",
+        "postcss": "^8.4.49",
+        "autoprefixer": "^10.4.20"
+    },
+    "main": "electron/main.js",
+    "build": {
+        "appId": "com.securepasswordmanager.app",
+        "productName": "Secure Password Manager",
+        "files": [
+            "dist/**/*",
+            "electron/**/*"
+        ],
+        "directories": {
+            "buildResources": "assets"
+        }
+    }
+}
